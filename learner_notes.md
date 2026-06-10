@@ -1,57 +1,96 @@
 # Integration 9A — Query Suite Notes
 
-Fill in one section per query (Q1–Q8) with:
-- **Intent:** one sentence stating what the query answers in business terms.
-- **Result:** the first 5 rows (or triple count for CONSTRUCT, boolean for ASK).
-
-Use the template below.
-
 ---
 
 ## Q1 — Authors at NeurIPS
 
-**Intent:** _TODO — one sentence._
+**Intent:** Find every author who has at least one paper published at NeurIPS.
 
-**Result:** _TODO — first 5 rows._
+**Result:** 17 authors.
+- :author000
+- :author001
+- :author100
+- :author004
+- :author111
+- ...
+
+---
 
 ## Q2 — Papers per topic
 
-**Intent:** _TODO._
+**Intent:** Count how many papers belong to each topic to understand the research distribution across the dataset.
 
-**Result:** _TODO — first 5 rows._
+**Result:** 24 topic rows.
+- :topic_vision-transformers — 8
+- :topic_language-models — 6
+- :topic_knowledge-graphs — 5
+- :topic_multimodal — 5
+- :topic_self-supervised — 5
+- ...
+
+---
 
 ## Q3 — Canonical coauthor pairs
 
-**Intent:** _TODO._
+**Intent:** List every unique unordered pair of authors who have co-authored at least one paper together, with no duplicate (a,b)/(b,a) rows.
 
-**Result:** _TODO — first 5 rows._
+**Result:** 215 pairs.
+- :author000 / :author001
+- :author000 / :author004
+- :author000 / :author005
+- :author000 / :author022
+- :author000 / :author035
+- ...
+
+---
 
 ## Q4 — Papers and DOIs
 
-**Intent:** _TODO._
+**Intent:** List all papers with their DOI where one exists, while still including papers that have no DOI with the DOI field left unbound.
 
-**Result:** _TODO — first 5 rows, including one with unbound DOI._
+**Result:** 80 papers total.
+- :paper000 — "10.1000/p000"
+- :paper001 — (unbound)
+- :paper002 — (unbound)
+- :paper003 — "10.1000/p003"
+- :paper004 — (unbound)
+- ...
+
+---
 
 ## Q5 — Prolific authors (ASK)
 
-**Intent:** _TODO._
+**Intent:** Ask whether any single author has contributed to more than 10 papers in the dataset.
 
-**Result:** _TODO — boolean._
+**Result:** true
+
+---
 
 ## Q6 — 2023 papers with authors (CONSTRUCT)
 
-**Intent:** _TODO._
+**Intent:** Build a subgraph of authorship triples limited to papers published in 2023.
 
-**Result:** _TODO — total triples emitted._
+**Result:** 31 triples of the form `:paper :authoredBy :author`.
+
+---
 
 ## Q7 — Top 5 most-cited
 
-**Intent:** _TODO._
+**Intent:** Identify the five papers with the highest citation count using the literal citationCount property, ordered from most to least cited.
 
-**Result:** _TODO — five (paper, citationCount) rows._
+**Result:**
+- :paper063 — 485
+- :paper043 — 475
+- :paper004 — 473
+- :paper007 — 470
+- :paper048 — 470
+
+---
 
 ## Q8 — "Hinton" via SKOS
 
-**Intent:** _TODO._
+**Intent:** Find all authors whose name matches "Hinton" via either their canonical skos:prefLabel or an alternative skos:altLabel, catching name variants missed by a single-label lookup.
 
-**Result:** _TODO — author URIs and which label matched._
+**Result:** 2 authors.
+- :author000 — matched via skos:prefLabel
+- :author007 — matched via skos:altLabel
